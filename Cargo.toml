@@ -1,0 +1,26 @@
+[package]
+name = "ron-ticketing"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+tokio = { version = "1.47.1", features = ["full"] }
+reqwest = { version = "0.12.23", features = ["json", "rustls-tls"] }
+serde = { version = "1.0.219", features = ["derive"] }
+serde_json = "1.0.143"
+dotenv = "0.15.0"
+
+axum = "0.8.4"
+tower-http = { version = "0.6.6", features = ["cors"] }
+
+# OpenAPI Documentation Dependencies
+utoipa = { version = "5.4.0", features = ["axum_extras"] }
+utoipa-swagger-ui = { version = "9.0.2", features = ["axum"] }
+
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+opt-level = "z"
